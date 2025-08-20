@@ -785,6 +785,8 @@ def tsl_pybind_extension_opensource(
                     # TODO: the -w suppresses a wall of harmless warnings about hidden typeinfo symbols
                     # not being exported.  There should be a better way to deal with this.
                     "-Wl,-w",
+                    "-undefined",
+                    "dynamic_lookup",
                     "-Wl,-exported_symbols_list,$(location %s)" % exported_symbols_file,
                 ],
                 clean_dep("//xla/tsl:windows"): [],
